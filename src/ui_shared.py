@@ -1,5 +1,7 @@
 """Shared Streamlit state, cached data pipeline, styling, and sidebar filters."""
 
+import html
+import re
 from typing import Any, Dict, Tuple
 import pandas as pd
 import streamlit as st
@@ -75,6 +77,10 @@ def inject_custom_css() -> None:
             margin-bottom: 0.7rem;
             line-height: 1.55;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        .insight-box strong {
+            color: #0F172A;
+            font-weight: 700;
         }
         div[data-testid="stDataFrame"] {
             background-color: #FFFFFF;
@@ -179,6 +185,17 @@ def render_sidebar_filters(master_df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[
         "Date Range": f"{start_d} to {end_d}",
     }
     return filtered, active_filters
+
+
+def format_insight_html(text: str) -> str:
+    """Convert Markdown bold (**text**) into HTML <strong> tags with no literal stars."""
+    escaped = html.escape(text)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+
+
+def render_insight_box(text: str) -> None:
+    """Render an evidence-based insight card with proper bold typography."""
+    st.markdown(f"<div class='insight-box'>{format_insight_html(text)}</div>", unsafe_allow_html=True)
 
 
 def guard_empty_slice(df: pd.DataFrame) -> bool:

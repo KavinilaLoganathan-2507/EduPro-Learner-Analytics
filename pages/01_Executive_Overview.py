@@ -5,7 +5,7 @@ import streamlit as st
 from src.eda_engine import compute_enrollment_trends, compute_supply_vs_demand
 from src.insight_generator import generate_evidence_insights
 from src.kpi_engine import compute_kpis
-from src.ui_shared import get_pipeline_bundle, guard_empty_slice, render_sidebar_filters
+from src.ui_shared import get_pipeline_bundle, guard_empty_slice, render_insight_box, render_sidebar_filters
 from src.visualizations import plot_monthly_trends, plot_supply_vs_demand
 
 bundle = get_pipeline_bundle()
@@ -43,7 +43,7 @@ st.subheader("Key Evidence-Based Findings (Synced to Active Filters)")
 for item in generate_evidence_insights(
     filtered, bundle["cleaned"]["Users"], bundle["cleaned"]["Courses"]
 ):
-    st.markdown(f"<div class='insight-box'>{item}</div>", unsafe_allow_html=True)
+    render_insight_box(item)
 
 col_left, col_right = st.columns(2)
 with col_left:

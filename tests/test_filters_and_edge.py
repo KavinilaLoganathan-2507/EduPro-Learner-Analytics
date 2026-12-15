@@ -9,6 +9,7 @@ from src.eda_engine import compute_crosstab_with_stats, compute_enrollment_trend
 from src.insight_generator import generate_evidence_insights
 from src.kpi_engine import compute_kpis
 from src.report_generator import build_markdown_report
+from src.ui_shared import format_insight_html
 
 
 def test_empty_slice_handling():
@@ -44,3 +45,11 @@ def test_markdown_report_contains_real_numbers():
     assert "10,000" in md
     assert "3,000" in md
     assert "EduPro Learner Demographics" in md
+
+
+def test_format_insight_html_removes_double_stars():
+    raw_text = "Covers **10,000 enrollments** across **3,000 unique learners**."
+    rendered = format_insight_html(raw_text)
+    assert "**" not in rendered
+    assert "<strong>10,000 enrollments</strong>" in rendered
+    assert "<strong>3,000 unique learners</strong>" in rendered

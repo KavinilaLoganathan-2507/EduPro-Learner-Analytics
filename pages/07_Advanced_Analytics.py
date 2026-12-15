@@ -6,7 +6,7 @@ import streamlit as st
 from src.config import PALETTE
 from src.eda_engine import compute_category_cooccurrence
 from src.insight_generator import generate_evidence_insights
-from src.ui_shared import get_pipeline_bundle, guard_empty_slice, render_sidebar_filters
+from src.ui_shared import get_pipeline_bundle, guard_empty_slice, render_insight_box, render_sidebar_filters
 from src.visualizations import apply_chart_theme, plot_cooccurrence_heatmap
 
 bundle = get_pipeline_bundle()
@@ -25,7 +25,7 @@ st.subheader("Dynamic Evidence-Based Insight Engine")
 for bullet in generate_evidence_insights(
     filtered, bundle["cleaned"]["Users"], bundle["cleaned"]["Courses"]
 ):
-    st.markdown(f"<div class='insight-box'>{bullet}</div>", unsafe_allow_html=True)
+    render_insight_box(bullet)
 
 col1, col2 = st.columns(2)
 with col1:
