@@ -48,30 +48,34 @@ AGE_SHORT_LABELS = ["15-19", "20-24", "25-29", "30-35"]
 COURSE_LEVEL_ORDER = ["Beginner", "Intermediate", "Advanced"]
 COURSE_TYPE_ORDER = ["Free", "Paid"]
 
-# Consistent, accessible color palette (colorblind-friendly)
+# Consistent, executive light-theme color palette (colorblind-friendly)
 PALETTE = {
-    "primary": "#1E3A8A",      # Deep Indigo
-    "secondary": "#0D9488",    # Teal
-    "accent": "#D97706",       # Amber
-    "highlight": "#6366F1",    # Soft Violet
-    "muted": "#64748B",        # Slate
-    "bg_card": "#F8FAFC",
-    "female": "#0D9488",
-    "male": "#1E3A8A",
-    "free": "#0D9488",
+    "primary": "#1E40AF",      # Executive Royal Indigo
+    "secondary": "#0F766E",    # Deep Teal
+    "accent": "#D97706",       # Warm Amber
+    "highlight": "#4F46E5",    # Indigo Violet
+    "muted": "#64748B",        # Cool Slate
+    "text": "#0F172A",         # Deep Slate Ink
+    "text_muted": "#475569",   # Muted Slate
+    "border": "#E2E8F0",       # Subtle Hairline
+    "bg_canvas": "#F8FAFC",    # Soft Alabaster
+    "bg_card": "#FFFFFF",      # Pure White
+    "female": "#0F766E",
+    "male": "#1E40AF",
+    "free": "#0F766E",
     "paid": "#D97706",
     "categorical": [
-        "#1E3A8A",
-        "#0D9488",
+        "#1E40AF",
+        "#0F766E",
         "#D97706",
-        "#6366F1",
-        "#DC2626",
+        "#4F46E5",
+        "#0284C7",
         "#059669",
         "#7C3AED",
-        "#0284C7",
-        "#CA8A04",
-        "#BE185D",
+        "#B45309",
+        "#0D9488",
+        "#3B82F6",
         "#475569",
-        "#0F766E",
+        "#BE185D",
     ],
 }

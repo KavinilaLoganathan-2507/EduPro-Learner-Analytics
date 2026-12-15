@@ -6,7 +6,7 @@ import streamlit as st
 from src.config import PALETTE
 from src.eda_engine import compute_pareto_concentration
 from src.ui_shared import get_pipeline_bundle, guard_empty_slice, render_sidebar_filters
-from src.visualizations import plot_courses_per_learner_dist, plot_lorenz_curve
+from src.visualizations import apply_chart_theme, plot_courses_per_learner_dist, plot_lorenz_curve
 
 bundle = get_pipeline_bundle()
 filtered, _ = render_sidebar_filters(bundle["master"])
@@ -51,10 +51,9 @@ with col3:
         y="Learners",
         text="Learners",
         color_discrete_sequence=[PALETTE["primary"]],
-        title="Category Diversity per Learner (Distinct Categories Enrolled)",
     )
     fig_div.update_traces(textposition="outside")
-    fig_div.update_layout(plot_bgcolor="white", paper_bgcolor="white")
+    apply_chart_theme(fig_div, "Category Diversity per Learner (Distinct Categories Enrolled)")
     st.plotly_chart(fig_div, width="stretch")
 
 with col4:
@@ -72,10 +71,9 @@ with col4:
         y="Learners",
         text="Learners",
         color_discrete_sequence=[PALETTE["accent"]],
-        title="Difficulty Level Breadth per Learner (1 = Single Level, 3 = All Levels)",
     )
     fig_lvl.update_traces(textposition="outside")
-    fig_lvl.update_layout(plot_bgcolor="white", paper_bgcolor="white")
+    apply_chart_theme(fig_lvl, "Difficulty Level Breadth per Learner (1 = Single Level, 3 = All Levels)")
     st.plotly_chart(fig_lvl, width="stretch")
 
 st.subheader("Activity Tier Comparison: Standard vs. Power Learners")

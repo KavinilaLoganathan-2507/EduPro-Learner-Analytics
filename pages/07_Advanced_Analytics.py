@@ -7,7 +7,7 @@ from src.config import PALETTE
 from src.eda_engine import compute_category_cooccurrence
 from src.insight_generator import generate_evidence_insights
 from src.ui_shared import get_pipeline_bundle, guard_empty_slice, render_sidebar_filters
-from src.visualizations import plot_cooccurrence_heatmap
+from src.visualizations import apply_chart_theme, plot_cooccurrence_heatmap
 
 bundle = get_pipeline_bundle()
 filtered, _ = render_sidebar_filters(bundle["master"])
@@ -41,10 +41,9 @@ with col1:
         y="Transactions",
         text="Transactions",
         color_discrete_sequence=[PALETTE["secondary"]],
-        title="Transaction Distribution by Payment Method (Descriptive Context)",
     )
     fig_pm.update_traces(textposition="outside")
-    fig_pm.update_layout(plot_bgcolor="white", paper_bgcolor="white")
+    apply_chart_theme(fig_pm, "Transaction Distribution by Payment Method (Descriptive Context)")
     st.plotly_chart(fig_pm, width="stretch")
 
 with col2:
@@ -61,6 +60,6 @@ with col2:
         values="Transactions",
         hole=0.5,
         color_discrete_sequence=[PALETTE["secondary"], PALETTE["accent"]],
-        title="Teacher Expertise vs. Course Category Alignment",
     )
+    apply_chart_theme(fig_exp, "Teacher Expertise vs. Course Category Alignment")
     st.plotly_chart(fig_exp, width="stretch")

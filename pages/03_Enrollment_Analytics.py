@@ -6,7 +6,7 @@ import streamlit as st
 from src.config import PALETTE
 from src.eda_engine import compute_course_rankings, compute_enrollment_trends
 from src.ui_shared import get_pipeline_bundle, guard_empty_slice, render_sidebar_filters
-from src.visualizations import plot_course_rankings, plot_monthly_trends
+from src.visualizations import apply_chart_theme, plot_course_rankings, plot_monthly_trends
 
 bundle = get_pipeline_bundle()
 filtered, _ = render_sidebar_filters(bundle["master"])
@@ -33,10 +33,9 @@ with col1:
         y="Enrollments",
         text="Enrollments",
         color_discrete_sequence=[PALETTE["primary"]],
-        title="Enrollment Transactions by Age Cohort",
     )
     fig_age_tx.update_traces(textposition="outside")
-    fig_age_tx.update_layout(plot_bgcolor="white", paper_bgcolor="white")
+    apply_chart_theme(fig_age_tx, "Enrollment Transactions by Age Cohort")
     st.plotly_chart(fig_age_tx, width="stretch")
 
 with col2:
@@ -52,10 +51,9 @@ with col2:
         text="Enrollments",
         color="Gender",
         color_discrete_map={"Female": PALETTE["female"], "Male": PALETTE["male"]},
-        title="Enrollment Transactions by Gender",
     )
     fig_gen_tx.update_traces(textposition="outside", showlegend=False)
-    fig_gen_tx.update_layout(plot_bgcolor="white", paper_bgcolor="white")
+    apply_chart_theme(fig_gen_tx, "Enrollment Transactions by Gender")
     st.plotly_chart(fig_gen_tx, width="stretch")
 
 rankings = compute_course_rankings(filtered, bundle["cleaned"]["Courses"])

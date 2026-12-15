@@ -8,19 +8,48 @@ import plotly.graph_objects as go
 from src.config import AGE_SHORT_LABELS, COURSE_LEVEL_ORDER, PALETTE
 
 
-def _apply_clean_layout(fig: go.Figure, title: str, height: int = 400) -> go.Figure:
+def apply_chart_theme(fig: go.Figure, title: str, height: int = 400) -> go.Figure:
+    """Apply consistent executive light-theme typography, surfaces, and gridlines."""
     fig.update_layout(
-        title=dict(text=title, font=dict(size=16)),
+        template="plotly_white",
+        title=dict(
+            text=title,
+            font=dict(family="Plus Jakarta Sans, Inter, Segoe UI, sans-serif", size=16, color=PALETTE["text"]),
+            x=0.01,
+            xanchor="left",
+        ),
         height=height,
-        margin=dict(l=30, r=20, t=55, b=35),
-        plot_bgcolor="white",
-        paper_bgcolor="white",
-        font=dict(family="Inter, Segoe UI, sans-serif", size=12, color="#1E293B"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        margin=dict(l=32, r=24, t=60, b=40),
+        plot_bgcolor="#FFFFFF",
+        paper_bgcolor="#FFFFFF",
+        font=dict(family="Inter, Segoe UI, sans-serif", size=12, color="#334155"),
+        hoverlabel=dict(bgcolor="#FFFFFF", bordercolor="#CBD5E1", font_color=PALETTE["text"]),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1,
+            font=dict(color="#334155", size=11),
+        ),
     )
-    fig.update_xaxes(showgrid=False, linecolor="#CBD5E1")
-    fig.update_yaxes(gridcolor="#F1F5F9", linecolor="#CBD5E1")
+    fig.update_xaxes(
+        showgrid=False,
+        linecolor="#CBD5E1",
+        tickfont=dict(color="#475569"),
+        title_font=dict(color="#334155"),
+    )
+    fig.update_yaxes(
+        gridcolor="#E2E8F0",
+        linecolor="#CBD5E1",
+        tickfont=dict(color="#475569"),
+        title_font=dict(color="#334155"),
+    )
     return fig
+
+
+def _apply_clean_layout(fig: go.Figure, title: str, height: int = 400) -> go.Figure:
+    return apply_chart_theme(fig, title, height=height)
 
 
 def plot_age_distribution(learners_df: pd.DataFrame) -> go.Figure:

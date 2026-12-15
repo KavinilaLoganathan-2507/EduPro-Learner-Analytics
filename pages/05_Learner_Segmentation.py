@@ -5,7 +5,7 @@ import streamlit as st
 
 from src.config import PALETTE
 from src.ui_shared import get_pipeline_bundle, guard_empty_slice, render_sidebar_filters
-from src.visualizations import plot_cluster_profiles
+from src.visualizations import apply_chart_theme, plot_cluster_profiles
 
 bundle = get_pipeline_bundle()
 filtered, _ = render_sidebar_filters(bundle["master"])
@@ -38,10 +38,9 @@ if not persona_res["diagnostics"].empty:
                 x="k",
                 y="silhouette",
                 markers=True,
-                title="Silhouette Score by Number of Clusters (k)",
                 color_discrete_sequence=[PALETTE["primary"]],
             )
-            fig_sil.update_layout(plot_bgcolor="white", paper_bgcolor="white")
+            apply_chart_theme(fig_sil, "Silhouette Score by Number of Clusters (k)", height=340)
             st.plotly_chart(fig_sil, width="stretch")
         with d_col2:
             fig_elb = px.line(
@@ -49,10 +48,9 @@ if not persona_res["diagnostics"].empty:
                 x="k",
                 y="inertia",
                 markers=True,
-                title="Elbow Curve (Inertia by k)",
                 color_discrete_sequence=[PALETTE["secondary"]],
             )
-            fig_elb.update_layout(plot_bgcolor="white", paper_bgcolor="white")
+            apply_chart_theme(fig_elb, "Elbow Curve (Inertia by k)", height=340)
             st.plotly_chart(fig_elb, width="stretch")
 
 # Recompute summary on filtered active learners

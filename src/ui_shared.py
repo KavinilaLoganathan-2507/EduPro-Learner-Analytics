@@ -13,30 +13,81 @@ from src.segmentation import assign_learner_personas
 
 
 def inject_custom_css() -> None:
-    """Apply clean, consistent spacing and KPI card styling across pages."""
+    """Apply clean, professional light-theme typography, surfaces, and KPI card styling."""
     st.markdown(
         """
         <style>
-        .block-container {
-            padding-top: 1.5rem;
-            padding-bottom: 2rem;
-        }
-        div[data-testid="stMetric"] {
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 10px;
-            padding: 12px 16px;
-        }
-        div[data-testid="stMetricValue"] {
-            font-size: 1.45rem;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
+
+        html, body, [class*="css"] {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
             color: #0F172A;
         }
+        h1, h2, h3, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+            font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', sans-serif;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+        }
+        .stApp {
+            background-color: #F8FAFC;
+        }
+        section[data-testid="stSidebar"] {
+            background-color: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+        }
+        .block-container {
+            padding-top: 1.75rem;
+            padding-bottom: 2.5rem;
+            max-width: 1400px;
+        }
+        div[data-testid="stMetric"] {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 14px 18px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        div[data-testid="stMetricLabel"] p {
+            color: #475569 !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        div[data-testid="stMetricValue"] {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0F172A;
+            font-variant-numeric: tabular-nums;
+        }
+        div[data-testid="stMetricDelta"] {
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
         .insight-box {
-            background-color: #EFF6FF;
-            border-left: 4px solid #1E3A8A;
-            padding: 12px 16px;
-            border-radius: 6px;
-            margin-bottom: 0.75rem;
+            background-color: #FFFFFF;
+            border: 1px solid #DBEAFE;
+            border-left: 4px solid #1E40AF;
+            color: #1E293B;
+            padding: 13px 18px;
+            border-radius: 8px;
+            margin-bottom: 0.7rem;
+            line-height: 1.55;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        div[data-testid="stDataFrame"] {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 4px;
+        }
+        button[data-baseweb="tab"] {
+            font-weight: 600;
+            color: #475569;
+        }
+        button[data-baseweb="tab"][aria-selected="true"] {
+            color: #1E40AF;
         }
         </style>
         """,
