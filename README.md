@@ -1,5 +1,7 @@
 # EduPro Learner Demographics & Course Enrollment Behavior Analytics
 
+https://edupro-learner-analytics-ppyn8ywqg4evfwhzqqlmrf.streamlit.app/Data_Quality_Report
+
 A modular descriptive analytics and interactive Streamlit intelligence platform examining **who EduPro learners are**, **how they choose courses**, and **how enrollment intensity varies across cohorts**. Built for the Unified Mentor Machine Learning Internship.
 
 ---
